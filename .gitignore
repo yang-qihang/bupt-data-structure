@@ -45,3 +45,7 @@ coverage*.txt
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Office / WPS temporary and lock files
+.~*
+~$*
