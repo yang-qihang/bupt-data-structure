@@ -10,8 +10,13 @@ import (
 // Enable page navigation only when both streams are terminals.
 // This keeps escape sequences and pause prompts out of pipes and log files.
 func newScreenClearer(in io.Reader, out io.Writer) func() error {
+	// The following two type assertions check whether the underlying
+	// input and output are OS file objects.
 	input, inputIsFile := in.(*os.File)
 	output, outputIsFile := out.(*os.File)
+
+	// Then, it goes on to
+	// check whether they correspond to terminals rather than ordinary files or pipes
 	if !inputIsFile || !outputIsFile ||
 		!isTerminal(input) || !isTerminal(output) {
 		return nil
