@@ -8,7 +8,7 @@ func InsertionSort[T any](
 	var metrics Metrics
 
 	for i := 1; i < len(data); i++ {
-		// If it's not theh case where this element to insert is strictly less than the rightmost element
+		// If it's not the case where this element to insert is strictly less than the rightmost element
 		// in the already sorted sequence, we won't need a search at all!
 
 		metrics.Comparisons++
